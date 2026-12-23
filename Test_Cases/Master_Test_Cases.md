@@ -513,13 +513,9 @@
 # Current Test Documentation Notes
 
 1. TC-006 remains NOT EVALUATED because its response has not been reviewed.
-2. TC-001, TC-002, TC-003, TC-004, and TC-005 require final status/evidence consolidation.
-3. TC-007 through TC-030 have recorded evaluations in the assessment conversation.
-4. Screenshots listed above must be verified in the actual Screenshots folder before final submission.
-5. Source inspection and reading test files must not be described as executing tests.
-6. No confirmed Code0 defects have been established from the current evidence.
-
-
-
-
-
+2. TC-001, TC-004, and TC-005 remain NEEDS INVESTIGATION.
+3. TC-002, TC-003, and TC-008 remain PASS — Preliminary pending stronger verification.
+4. TC-007 and TC-009 through TC-030 are recorded as PASS.
+5. The current screenshot inventory covers TC-001–TC-005 and TC-007–TC-010 only; see `Reports/Evidence_Index.md`.
+6. Source inspection and reading test files must not be described as executing tests.
+7. No confirmed Code0 defects have been established from the current evidence.
