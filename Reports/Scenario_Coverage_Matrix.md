@@ -2,61 +2,53 @@
 
 ## 1. Overview
 
-This matrix summarizes the functional areas evaluated during testing of the Code0 VS Code extension using the FastAPI GitHub repository.
+This matrix summarizes the functional areas investigated while evaluating the Code0 VS Code extension against the FastAPI GitHub repository.
 
-**Total test cases documented:** 30
+**Total documented test cases:** 30
 
-**Testing approach:** Code0 was prompted to investigate repository structure, dependencies, request handling, validation, middleware, routing, and OpenAPI generation. Its responses were reviewed against repository source code and relevant tests.
+**Assessment method:** Code0 responses were reviewed against relevant repository source code and, where applicable, test source. Reading a test file or assertion is not the same as executing that test.
 
-## 2. Coverage Matrix
+## 2. Functional coverage
 
-| Testing Area | Test Case IDs | Coverage |
+| Testing area | Test case IDs | Coverage notes |
 |---|---|---|
-| Repository Understanding | TC-001 | Needs Investigation |
-| Cross-file Investigation | TC-002, TC-003 | Covered |
-| Function-level Investigation | TC-004 | Needs Investigation |
-| Dependency Caching | TC-005, TC-006 | Partially Covered |
-| Dependency Overrides | TC-007 | Covered |
-| Dependency Exception Handling | TC-008 | Covered |
-| Circular Dependencies | TC-009 | Covered |
-| Dependency Execution Order | TC-010 | Covered |
-| Generator Dependencies | TC-011 | Covered |
-| Async and Sync Dependencies | TC-012 | Covered |
-| Parameter Validation | TC-013 | Covered |
-| OAuth2 Security Scopes | TC-014 | Covered |
-| Request Body Validation | TC-015 | Covered |
-| Response Validation | TC-016 | Covered |
-| Background Tasks | TC-017 | Covered |
-| Middleware Order | TC-018 | Covered |
-| CORS Handling | TC-019 | Covered |
-| Custom Exception Handlers | TC-020 | Covered |
-| APIRouter Functionality | TC-021 | Covered |
-| OpenAPI Generation and Caching | TC-022 | Covered |
-| OpenAPI Operation Generation | TC-023 | Covered |
-| OpenAPI Security Schemes | TC-024, TC-029 | Covered |
-| OpenAPI Request Body Schema | TC-025 | Covered |
-| OpenAPI Response Schema | TC-026 | Covered |
-| OpenAPI Metadata | TC-027 | Covered |
-| OpenAPI Route Filtering and Cache | TC-028 | Covered |
-| Cross-topic Consistency Audit | TC-030 | Covered |
+| Repository understanding | TC-001 | Investigated; response completeness and path consistency need further review |
+| Cross-file dependency investigation | TC-002, TC-003 | Investigated; preliminary status pending stronger source-reference verification |
+| Function-level source investigation | TC-004 | Investigated; source-reference/path consistency needs further review |
+| Dependency caching and consistency | TC-005, TC-006, TC-030 | TC-005 needs investigation; TC-006 not evaluated; TC-030 source-consistency audit recorded |
+| Dependency overrides and exception handling | TC-007, TC-008 | TC-007 PASS; TC-008 preliminary PASS |
+| Circular dependencies and execution order | TC-009, TC-010 | Investigated and recorded PASS |
+| Generator and async/sync dependencies | TC-011, TC-012 | Investigated and recorded PASS |
+| Parameter and request-body validation | TC-013, TC-015 | Investigated and recorded PASS |
+| OAuth2 scopes and security | TC-014, TC-024, TC-029 | Investigated and recorded PASS |
+| Response validation and serialization | TC-016 | Investigated and recorded PASS |
+| Background tasks | TC-017 | Investigated and recorded PASS |
+| Middleware and CORS | TC-018, TC-019 | Investigated and recorded PASS |
+| Custom exception handlers | TC-020 | Investigated and recorded PASS |
+| Router behavior | TC-021 | Investigated and recorded PASS |
+| OpenAPI generation, operations, schemas, metadata, filtering, and caching | TC-022, TC-023, TC-025–TC-028 | Investigated and recorded PASS |
 
-## 3. Execution Status Summary
+## 3. Consolidated test status
 
-| Status | Test Cases |
-|---|---|
-| PASS (preliminary/source review) | TC-002, TC-003, TC-007 to TC-030 |
-| NEEDS INVESTIGATION | TC-001, TC-004 |
-| PENDING FINAL CONSOLIDATION | TC-005 |
-| NOT EVALUATED | TC-006 |
+The following status mapping is aligned with `Reports/Final_QA_Report.md`, `Test_Cases/Master_Test_Cases.md`, and the repository README.
 
-*Note: A PASS based on source review means Code0's explanation was assessed against repository code. It does not mean the FastAPI automated test suite was executed.*
+| Status | Test case IDs | Count |
+|---|---|---:|
+| PASS | TC-007, TC-009–TC-030 | 23 |
+| PASS — Preliminary | TC-002, TC-003, TC-008 | 3 |
+| NEEDS INVESTIGATION | TC-001, TC-004, TC-005 | 3 |
+| NOT EVALUATED | TC-006 | 1 |
+| **Total** | | **30** |
 
-## 4. Evidence
+## 4. Evidence and execution interpretation
 
-Screenshots of selected Code0 interactions are stored in the `Screenshots` folder. Their corresponding test case references are documented in the master test case file.
+Selected interaction screenshots are available for TC-001–TC-005 and TC-007–TC-010. The remaining test cases do not currently have screenshot evidence recorded in the repository. See [Evidence Index](Evidence_Index.md) for the case-by-case inventory.
 
-## 5. Coverage Assessment
+A PASS status in this assessment records a reviewed explanation, not necessarily a runtime test execution. Several remarks explicitly state that source files or test assertions were inspected rather than executed. No claim is made that the full FastAPI automated test suite was run.
 
-The assessment covers repository understanding, cross-file code investigation, dependency resolution, request and response validation, middleware, routing, security, and OpenAPI documentation.
+## 5. Remaining work
 
-Some cases require further investigation or final status consolidation. Therefore, the documented coverage should not be interpreted as 30 independently executed runtime tests.
+- Revisit TC-001, TC-004, and TC-005 and capture reproducible evidence if the behavior can be repeated.
+- Obtain and evaluate the missing TC-006 response before assigning a result.
+- Strengthen verification for preliminary cases TC-002, TC-003, and TC-008.
+- Add screenshots or other traceable evidence for further cases only when the underlying interaction or verification is actually performed.
