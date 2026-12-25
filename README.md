@@ -14,7 +14,7 @@ This repository contains the Quality Assurance assessment of the **Code0 VS Code
 
 ## Test coverage and status
 
-A total of **30 test cases** were documented. Statuses below reflect the current assessment records.
+A total of **44 test cases** are documented. Statuses below reflect the current assessment records.
 
 | Status | Count | Test cases |
 |---|---:|---|
@@ -22,7 +22,8 @@ A total of **30 test cases** were documented. Statuses below reflect the current
 | PASS — Preliminary | 3 | TC-002, TC-003, TC-008 |
 | NEEDS INVESTIGATION | 3 | TC-001, TC-004, TC-005 |
 | NOT EVALUATED | 1 | TC-006 |
-| **Total** | **30** | |
+| Not run | 14 | TC-031–TC-044 |
+| **Total** | **44** | |
 
 **Interpretation:** PASS means the recorded Code0 explanation was reviewed against relevant source code and/or repository tests. It does not mean that every scenario was independently executed at runtime. The assessment primarily evaluates Code0-assisted source investigation and response quality; it is not a report of a full FastAPI test-suite run.
 
@@ -42,7 +43,7 @@ A total of **30 test cases** were documented. Statuses below reflect the current
 
 ## Defect summary
 
-No confirmed Code0 defects were established from the available evidence. Three observations remain documented for investigation; they are not presented as confirmed bugs. See [Bug_Reports/Bug_Reports.md](Bug_Reports/Bug_Reports.md).
+Two candidate display defects (BUG-001 and BUG-002) are documented in [Bug_Reports/Bug_Reports.md](Bug_Reports/Bug_Reports.md), pending reproduction.
 
 ## Assessment limitations
 

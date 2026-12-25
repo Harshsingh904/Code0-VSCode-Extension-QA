@@ -10,17 +10,16 @@ The current assessment records nine screenshots:
 
 | Test case | Screenshot path | Evidence status |
 |---|---|---|
-| TC-001 | `Screenshots/TC-001.png` | Screenshot recorded |
-| TC-002 | `Screenshots/TC-002.png` | Screenshot recorded |
-| TC-003 | `Screenshots/TC-003.png` | Screenshot recorded |
-| TC-004 | `Screenshots/TC-004.png` | Screenshot recorded |
-| TC-005 | `Screenshots/TC-005.png` | Screenshot recorded |
-| TC-006 | — | No screenshot recorded; case not evaluated |
-| TC-007 | `Screenshots/TC-007.png` | Screenshot recorded |
-| TC-008 | `Screenshots/TC-008.png` | Screenshot recorded |
-| TC-009 | `Screenshots/TC-009.png` | Screenshot recorded |
-| TC-010 | `Screenshots/TC-010.png` | Screenshot recorded |
-| TC-011–TC-030 | — | No screenshot recorded in the current inventory |
+| TC-001 | — | No matching screenshot |
+| TC-002 | `Screenshots/route-construction.png` | Screenshot recorded |
+| TC-003 | `Screenshots/graph-vs-resolution.png` | Screenshot recorded |
+| TC-004 | `Screenshots/solve-dependencies-signature.png` | Screenshot recorded |
+| TC-005 | `Screenshots/cache-default-example.png` | Screenshot recorded |
+| TC-006 | `Screenshots/cache-default-example.png`, `Screenshots/cache-use_cache-false.png` | Partial: reverse-order scenario missing |
+| TC-007 | `Screenshots/override-trace.png`, `Screenshots/override-steps.png` | Screenshot recorded |
+| TC-008 | `Screenshots/dependency-exception-handling.png` | Screenshot recorded |
+| TC-009 | `Screenshots/circular-dependency.png` | Screenshot recorded |
+| TC-010–TC-044 | — | No screenshot recorded |
 
 ## 3. Evidence interpretation
 

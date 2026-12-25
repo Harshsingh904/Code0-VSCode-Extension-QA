@@ -17,6 +17,8 @@ Code0 was evaluated as an AI-powered coding assistant inside Visual Studio Code.
 
 ### Example 1 — Dependency overrides
 
+Evidence: `Screenshots/override-trace.png`
+
 Code0 was asked to trace how FastAPI dependency overrides work. The recorded explanation covered override storage on the application, lookup during dependency solving, and execution through a replacement dependency graph.
 
 **Verification approach:** Compare each described stage with the relevant FastAPI implementation and record the source locations checked. Source references should be verified rather than accepted solely from the assistant response.
@@ -55,6 +57,7 @@ Code0 helped investigate how FastAPI generates OpenAPI operations, response sche
 
 ## 5. Limitations and verification lessons
 
+- Some chat responses showed broken source links and a method name rendered incorrectly (BUG-001, BUG-002).
 - Some responses required additional clarification or narrower prompts.
 - File paths and source references needed manual verification.
 - Long repository explanations could be incomplete or difficult to review.

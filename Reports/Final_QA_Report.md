@@ -20,7 +20,7 @@ The assessment focused on repository exploration, cross-file code investigation,
 
 ## 3. Scope
 
-The 30 documented test cases cover:
+The 44 documented test cases include 14 not yet run (TC-031 to TC-044: installation, onboarding, configuration, error handling and recovery). TC-001 to TC-030 cover:
 
 - Repository structure and code understanding.
 - Cross-file dependency investigation and dependency overrides.
@@ -53,7 +53,8 @@ The 30 documented test cases cover:
 | PASS — Preliminary | TC-002, TC-003, TC-008 | 3 |
 | NEEDS INVESTIGATION | TC-001, TC-004, TC-005 | 3 |
 | NOT EVALUATED | TC-006 | 1 |
-| **Total** | | **30** |
+| Not run | TC-031–TC-044 | 14 |
+| **Total** | | **44** |
 
 **Status meaning**
 - **PASS:** The recorded explanation was reviewed against relevant source code and/or repository test material, as described in the individual case.
@@ -83,13 +84,11 @@ These observations have not been established as reproducible defects and are not
 
 ## 7. Defect summary
 
-**No confirmed Code0 defects were established from the evidence currently recorded.**
-
-Unverified observations are listed separately in [Bug Reports](../Bug_Reports/Bug_Reports.md). This distinction avoids reporting uncertain behavior as a confirmed defect.
+Two candidate display defects are visible in the captured evidence: BUG-001 (source links followed by raw path text) and BUG-002 (`__init__` shown as bold "init"). Both are pending reproduction. See [Bug Reports](../Bug_Reports/Bug_Reports.md).
 
 ## 8. Evidence
 
-The repository contains nine selected PNG screenshots, corresponding to TC-001–TC-005 and TC-007–TC-010. The evidence inventory and limitations are documented in [Evidence Index](Evidence_Index.md).
+The repository contains nine selected PNG screenshots, supporting TC-002–TC-009. TC-001 and TC-010 have no matching screenshot. The evidence inventory and limitations are documented in [Evidence Index](Evidence_Index.md).
 
 Cases without a captured screenshot are not automatically invalid; however, the current repository does not provide screenshot evidence for every case. Individual test-case remarks must be read alongside the evidence inventory.
 

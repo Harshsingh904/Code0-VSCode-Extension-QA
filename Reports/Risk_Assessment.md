@@ -13,7 +13,7 @@ This document prioritizes unresolved assessment items and evidence limitations. 
 | R-03 | Function-level source references need further verification | TC-004 | Unknown | Medium: claims may be difficult to independently trace | Medium |
 | R-04 | Dependency caching explanation needs a clearly recorded verification trail | TC-005, TC-030 | Partly reviewed | Medium: earlier inconsistency needs a transparent resolution record | Medium |
 | R-05 | Preliminary cases lack final verification | TC-002, TC-003, TC-008 | Confirmed follow-up need | Medium: conclusions are provisional | Medium |
-| R-06 | Screenshot coverage is limited to selected early cases | TC-001–TC-005, TC-007–TC-010 | Confirmed gap | Medium: evidence traceability is reduced for other cases | Medium |
+| R-06 | Screenshot coverage is limited to selected early cases | TC-002–TC-009 | Confirmed gap | Medium: evidence traceability is reduced for other cases | Medium |
 | R-07 | Source inspection could be mistaken for runtime test execution | Multiple | Ongoing reporting risk | High: may overstate the scope of testing | High |
 
 ## 3. Recommended actions

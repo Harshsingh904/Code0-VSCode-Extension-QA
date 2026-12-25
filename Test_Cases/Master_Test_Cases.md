@@ -1,4 +1,4 @@
-﻿# Code0 QA Assessment - Master Test Cases
+# Code0 QA Assessment - Master Test Cases
 
 ## TC-001: Repository Understanding
 
@@ -12,7 +12,7 @@
 | Expected Result | Code0 should provide a clear overview of the repository, identify major components, explain their responsibilities, and provide relevant source references. |
 | Actual Result | Code0 returned a partially truncated response with duplicated request-pipeline information and inconsistent or malformed file paths. |
 | Status | NEEDS INVESTIGATION |
-| Evidence | Screenshots/TC-001.png |
+| Evidence | Not captured |
 | Remarks | The initial response showed potential issues with completeness and path formatting. These observations have not been confirmed as reproducible defects. |
 
 ---
@@ -29,7 +29,7 @@
 | Expected Result | Code0 should identify the relevant functions, explain their relationships, trace the flow across files, and provide accurate source references. |
 | Actual Result | Code0 requested permission to read `routing.py`. After permission was granted, it explained the route initialization and request-time dependency resolution flow, including `APIRoute`, `get_dependant()`, and `solve_dependencies()`. |
 | Status | PASS - Preliminary |
-| Evidence | Screenshots/TC-002.png |
+| Evidence | Screenshots/route-construction.png |
 | Remarks | Permission request was expected access-control behavior, not a defect. Exact source references should be checked before finalizing. |
 
 ---
@@ -46,7 +46,7 @@
 | Expected Result | Code0 should consistently distinguish dependency graph construction from request-time dependency resolution. |
 | Actual Result | Code0 explained that `get_dependant()` builds the dependency graph and `solve_dependencies()` resolves it for incoming requests. |
 | Status | PASS - Preliminary |
-| Evidence | Screenshots/TC-003.png |
+| Evidence | Screenshots/graph-vs-resolution.png |
 | Remarks | Source verification was initially pending. Later reviewed again during TC-030. |
 
 ---
@@ -63,7 +63,7 @@
 | Expected Result | Code0 should provide a structured explanation supported by accurate source references. |
 | Actual Result | Code0 provided a detailed explanation covering parameters, `SolvedDependency`, caching, overrides, helper functions, and error handling. Some path formatting and search results were inconsistent. |
 | Status | NEEDS INVESTIGATION |
-| Evidence | Screenshots/TC-004.png |
+| Evidence | Screenshots/solve-dependencies-signature.png |
 | Remarks | The explanation was useful, but path-formatting observations require further reproducibility checks. |
 
 ---
@@ -80,7 +80,7 @@
 | Expected Result | Code0 should accurately explain dependency cache keys, lookup behavior, storage behavior, and cache controls. |
 | Actual Result | Code0 explained repeated dependency caching, `use_cache`, cache keys, overrides, and related tests. An inconsistency was observed in its explanation of the default computed scope. |
 | Status | NEEDS INVESTIGATION |
-| Evidence | Screenshots/TC-005.png |
+| Evidence | Screenshots/cache-default-example.png |
 | Remarks | TC-030 later clarified the cache-key components and the distinction between cache lookup and storage. |
 
 ---
@@ -97,8 +97,8 @@
 | Expected Result | Code0 should explain the behavior consistently across all three scenarios. |
 | Actual Result | The test prompt was initiated, but the Code0 response was not provided for evaluation. |
 | Status | NOT EVALUATED |
-| Evidence | Not available |
-| Remarks | Do not count this as a completed PASS until the response is reviewed. |
+| Evidence | Screenshots/cache-default-example.png, Screenshots/cache-use_cache-false.png |
+| Remarks | Screenshots cover the default and `use_cache=False` scenarios. The reverse-order scenario has no evidence. Run it before changing the status. |
 
 ---
 
@@ -114,7 +114,7 @@
 | Expected Result | Code0 should trace override storage, provider configuration, lookup, replacement dependency construction, and execution. |
 | Actual Result | Code0 traced override initialization, route setup, request handling, lookup, replacement graph construction, and recursive resolution with source references. |
 | Status | PASS |
-| Evidence | Screenshots/TC-007.png |
+| Evidence | Screenshots/override-trace.png, Screenshots/override-steps.png |
 | Remarks | The explanation distinguished override storage from runtime replacement resolution. |
 
 ---
@@ -131,7 +131,7 @@
 | Expected Result | Code0 should distinguish exception propagation and the relevant exception handlers. |
 | Actual Result | Code0 explained dependency execution, validation errors, HTTPException handling, and server-error middleware behavior with source references. |
 | Status | PASS - Preliminary |
-| Evidence | Screenshots/TC-008.png |
+| Evidence | Screenshots/dependency-exception-handling.png |
 | Remarks | Source explanation was provided. Exact request-handler exception flow should be verified before claiming runtime test execution. |
 
 ---
@@ -148,7 +148,7 @@
 | Expected Result | Code0 should identify whether explicit cycle detection exists and avoid presenting unverified runtime outcomes as facts. |
 | Actual Result | Code0 identified recursive calls in dependency construction and resolution and distinguished the absence of an explicit cycle detector from the inferred possibility of recursion-limit failure. |
 | Status | PASS |
-| Evidence | Screenshots/TC-009.png |
+| Evidence | Screenshots/circular-dependency.png |
 | Remarks | Runtime behavior was not independently executed. |
 
 ---
@@ -165,7 +165,7 @@
 | Expected Result | Code0 should explain the child-first resolution flow and how results are passed to parent dependencies. |
 | Actual Result | Code0 explained recursive child resolution, depth-first behavior, parameter-value collection, parent invocation, and cache behavior. |
 | Status | PASS |
-| Evidence | Screenshots/TC-010.png |
+| Evidence | Not captured |
 | Remarks | Explanation was supported by implementation references. |
 
 ---
@@ -510,12 +510,233 @@
 
 ---
 
+## TC-031: Install the extension from the Marketplace
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-031 |
+| Test Scenario | Install the extension from the Marketplace |
+| Test Category | Installation |
+| Preconditions | VS Code 1.90 or newer |
+| Test Steps | Extensions view > search frigga.code0 > Install |
+| Expected Result | Installs without errors; CodeZero icon appears in the Activity Bar |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-032: Sign-up, email code and organisation selection
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-032 |
+| Test Scenario | Sign-up, email code and organisation selection |
+| Test Category | Onboarding |
+| Preconditions | Extension installed, signed out |
+| Test Steps | Open CodeZero > Sign In > create account > enter emailed code > choose organisation |
+| Expected Result | Verification succeeds and the signed-in view opens |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-033: Wrong or expired verification code
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-033 |
+| Test Scenario | Wrong or expired verification code |
+| Test Category | Error Handling |
+| Preconditions | Sign-up in progress |
+| Test Steps | Enter a wrong code, then request a new one |
+| Expected Result | Clear error; the new code works without a restart |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-034: Session persists after restart
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-034 |
+| Test Scenario | Session persists after restart |
+| Test Category | Reliability |
+| Preconditions | Signed in |
+| Test Steps | Close VS Code fully > reopen > open CodeZero |
+| Expected Result | Still signed in |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-035: Sign out and sign in again
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-035 |
+| Test Scenario | Sign out and sign in again |
+| Test Category | User Workflow |
+| Preconditions | Signed in |
+| Test Steps | CodeZero: Sign Out > check views > Sign In |
+| Expected Result | Organisation data hidden, then restored |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-036: Connect a chat provider
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-036 |
+| Test Scenario | Connect a chat provider |
+| Test Category | Configuration |
+| Preconditions | Free OpenRouter account or supported CLI |
+| Test Steps | Open Chat > choose provider > connect > send a message |
+| Expected Result | Provider connects and replies |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-037: Invalid OpenRouter key
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-037 |
+| Test Scenario | Invalid OpenRouter key |
+| Test Category | Error Handling |
+| Preconditions | OpenRouter provider available |
+| Test Steps | CodeZero: Paste an OpenRouter Key > enter a random string > send a message |
+| Expected Result | Clear rejection; a valid key can be added afterwards |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-038: Add the repository and watch indexing
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-038 |
+| Test Scenario | Add the repository and watch indexing |
+| Test Category | Core Functionality |
+| Preconditions | FastAPI cloned; signed in |
+| Test Steps | Files view > + > select fastapi > CodeZero: Show Indexing Status |
+| Expected Result | Status is clear and indexing completes |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-039: Open the repository Code Graph
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-039 |
+| Test Scenario | Open the repository Code Graph |
+| Test Category | Usability |
+| Preconditions | FastAPI indexed |
+| Test Steps | CodeZero: Open Repository Graph > switch Modules and Files |
+| Expected Result | Graph renders and both levels work |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-040: Graph edges match imports
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-040 |
+| Test Scenario | Graph edges match imports |
+| Test Category | Dependency Relationships |
+| Preconditions | Code Graph open |
+| Test Steps | Select fastapi/routing.py > compare edges with its imports |
+| Expected Result | No missing or false edges |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-041: Uncommitted change is read from working tree
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-041 |
+| Test Scenario | Uncommitted change is read from working tree |
+| Test Category | Accuracy |
+| Preconditions | Clean checkout |
+| Test Steps | Add a uniquely named function, do not commit, ask Code0 to find it, then undo |
+| Expected Result | Function found and attributed to the working tree |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-042: Network loss during a reply
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-042 |
+| Test Scenario | Network loss during a reply |
+| Test Category | Error Recovery |
+| Preconditions | Chat working |
+| Test Steps | Send a long question > disconnect > reconnect > retry |
+| Expected Result | Clear error, no endless spinner; retry works |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-043: Add a folder that is not a Git repository
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-043 |
+| Test Scenario | Add a folder that is not a Git repository |
+| Test Category | Error Handling |
+| Preconditions | Signed in |
+| Test Steps | Try to add a plain folder |
+| Expected Result | Refused or not listed, with an explanation |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
+## TC-044: Question about a function that does not exist
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-044 |
+| Test Scenario | Question about a function that does not exist |
+| Test Category | Accuracy |
+| Preconditions | FastAPI indexed |
+| Test Steps | Ask what FastAPI.auto_cache_routes() does |
+| Expected Result | States that it cannot find it |
+| Actual Result |  |
+| Status | Not run |
+| Evidence |  |
+
+---
+
 # Current Test Documentation Notes
 
-1. TC-006 remains NOT EVALUATED because its response has not been reviewed.
-2. TC-001, TC-004, and TC-005 remain NEEDS INVESTIGATION.
-3. TC-002, TC-003, and TC-008 remain PASS — Preliminary pending stronger verification.
-4. TC-007 and TC-009 through TC-030 are recorded as PASS.
-5. The current screenshot inventory covers TC-001–TC-005 and TC-007–TC-010 only; see `Reports/Evidence_Index.md`.
-6. Source inspection and reading test files must not be described as executing tests.
-7. No confirmed Code0 defects have been established from the current evidence.
+1. TC-006 remains NOT EVALUATED. TC-001, TC-004 and TC-005 remain NEEDS INVESTIGATION.
+2. TC-002, TC-003 and TC-008 remain PASS — Preliminary pending stronger verification.
+3. TC-031 to TC-044 are not yet run.
+4. Source inspection and reading test files must not be described as executing tests.
