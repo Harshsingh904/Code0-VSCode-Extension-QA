@@ -20,13 +20,13 @@ The current assessment workspace is the [Flat Bills Splitter MERN project](https
 | [Environment Setup Report](MERN_Assessment/Environment_Setup_Report.md) | Workspace and test environment details |
 | [Code0 Usage Reflection](MERN_Assessment/Code0_Usage_Reflection.md) | Usage notes and evaluation approach |
 | [Bug Reports](MERN_Assessment/Bug_Reports.md) | Recorded issues and reporting status |
-| [Evidence Index](MERN_Assessment/Evidence_Index.md) | Evidence references and availability |
+| [Evidence Index](MERN_Assessment/Evidence_Index.md) | Evidence references and availability |\n| [Runtime Validation Log](MERN_Assessment/Runtime_Validation_Log.md) | Verified local test/build results and database limitation |
 
 The original assessment workbook is available at [Submission/Code0_QA_Assessment.xlsx](Submission/Code0_QA_Assessment.xlsx).
 
 ## Execution status and evidence integrity
 
-The MERN test cases are a **test plan**, not a claim that all 25 cases have passed. Each case must be executed in Code0, its response independently checked against the repository, and supporting evidence recorded before its status is changed from **Blocked / Not Run**.
+The MERN test cases are a **test plan**, not a claim that all 25 cases have passed. Each case must be executed in Code0, its response independently checked against the repository, and supporting evidence recorded before its status is changed from **Blocked / Not Run**. Supporting checks of the sample application's backend test suite, frontend build, and initial UI load are recorded separately in the Runtime Validation Log; they are not CodeZero test passes.
 
 No unverified Code0 behavior, pass result, defect, or screenshot is presented as observed evidence. Where execution has not been completed, the documents should be read as planned coverage and expected results.
 
