@@ -1,35 +1,37 @@
 # Environment and Setup Report — MERN Workspace
 
 ## Objective
-Evaluate Code0's repository understanding, source navigation, accuracy, consistency and usability. The Flat Bills Splitter is the workspace only, not the QA target.
+Evaluate CodeZero's repository understanding, source navigation, accuracy, consistency and usability. The Flat Bills Splitter is the workspace only, not the QA target.
 
 ## Selected repository
 - Project: Flat Bills Splitter
 - URL: https://github.com/ziya2604/my-mern-project
 - Branch: main
-- Stack: MongoDB, Mongoose, Express.js, React 18, Vite, Node.js, Jest and Supertest
+- Stack recorded in the assessment plan: MongoDB, Mongoose, Express.js, React 18, Vite, Node.js, Jest and Supertest
 
-## Environment recorded previously
-Recheck these values in VS Code before this MERN test cycle.
+## Environment
+
+The following CodeZero details were confirmed during setup for this assessment:
 
 | Component | Recorded value |
 |---|---|
-| OS | Windows 11 Home Single Language |
-| OS build | 10.0.26300 |
-| Architecture | 64-bit |
-| Editor | Visual Studio Code 1.146.0 x64 |
-| Previously recorded extension ID | code0.code0-custom |
-| Previously recorded extension version | 0.1.0 |
+| Operating system | Windows (user environment) |
+| Editor | Visual Studio Code |
+| Extension | CodeZero AI IDE |
+| Publisher | Frigga Labs |
+| Extension ID | frigga.code0 |
+| Extension version | 2.3.9 |
+| Authentication | Browser-to-VS Code sign-in handoff completed |
 
-The assessment email links to Marketplace item frigga.code0. Confirm the installed extension ID and version in the Extensions panel; do not assume the previously recorded ID is the Marketplace ID.
+Record the exact VS Code version, Windows build, and repository commit used during the actual test run. Do not reuse environment values from the earlier FastAPI assessment.
 
 ## Setup procedure
-1. Clone: git clone https://github.com/ziya2604/my-mern-project
+1. Clone: `git clone https://github.com/ziya2604/my-mern-project`
 2. Open the repository root in VS Code.
-3. Install/enable Code0 from the official Marketplace listing.
+3. Install/enable CodeZero AI IDE from the official Marketplace listing.
 4. Complete sign-in and onboarding.
-5. Add or index the repository in Code0, if required.
-6. Record exact extension version, indexing state and permission prompts.
+5. Add or index the repository in CodeZero, if required.
+6. Record the exact extension version, indexing state and permission prompts.
 7. Run prompts in Master_Test_Cases.md and save full responses.
 8. Verify each answer against source and tests.
 
@@ -48,4 +50,6 @@ The assessment email links to Marketplace item frigga.code0. Confirm the install
 | Tests | server/tests/ | Unit and mocked API assertions |
 
 ## Execution status
-This is a setup plan, not proof that Code0 has already been tested with this MERN workspace. All MERN cases remain Blocked / Not Run until the interactive extension session is completed and evidence is captured.
+CodeZero has been installed and signed in, but the MERN-specific test cases have not yet been executed and independently verified in this assessment cycle. This report records setup information and a verification plan; it is not proof that CodeZero has indexed or successfully analyzed the MERN workspace.
+
+All MERN cases remain Blocked / Not Run until the interactive extension session is completed and evidence is captured.
