@@ -1,111 +1,50 @@
-# Final QA Assessment Report — Code0 VS Code Extension
+# Final QA Assessment Report: Code0 VS Code Extension
 
-## 1. Assessment overview
+## Environment
 
-| Item | Details |
-|---|---|
-| Product | Code0 VS Code Extension |
-| Extension ID | `code0.code0-custom` |
-| Extension version | 0.1.0 |
-| IDE | Visual Studio Code 1.146.0 |
-| Operating system | Windows 11 Home Single Language (64-bit) |
-| Reference repository | [fastapi/fastapi](https://github.com/fastapi/fastapi) |
-| Assessment type | Software Testing and Quality Assurance |
+Windows 11 (10.0.26300), VS Code 1.146.0, extension code0.code0-custom 0.1.0, FastAPI commit a19f8226 (9 December 2026). Details: [Environment report](Environment_Setup_Report.md).
 
-## 2. Objective
+## Method
 
-The objective was to evaluate the Code0 VS Code extension's ability to understand, investigate, and explain code within a real-world open-source repository.
+Code0 was asked focused questions about FastAPI. The FastAPI commit was identified afterwards, because the line numbers in Code0's answers match it. Recorded answers for TC-001 to TC-030 were then compared with the FastAPI source and with direct runs of the described behaviour. Those runs test what Code0 claimed; they are not a test of FastAPI or of the extension's interface.
 
-The assessment focused on repository exploration, cross-file code investigation, dependency analysis, request processing, middleware, routing, and OpenAPI generation. The subject of evaluation was Code0's behavior, not FastAPI as a standalone product.
+## Results
 
-## 3. Scope
+| Status | Count | Test cases |
+|---|---:|---|
+| Pass | 24 | TC-003, TC-007, TC-008, TC-009, TC-010, TC-011, TC-012, TC-013, TC-014, TC-015, TC-016, TC-017, TC-019, TC-020, TC-021, TC-022, TC-023, TC-024, TC-025, TC-026, TC-027, TC-028, TC-029, TC-030 |
+| Fail | 4 | TC-002, TC-004, TC-005, TC-018 |
+| Blocked | 16 | TC-001, TC-006, TC-031, TC-032, TC-033, TC-034, TC-035, TC-036, TC-037, TC-038, TC-039, TC-040, TC-041, TC-042, TC-043, TC-044 |
+| **Total** | **44** | |
 
-The 44 documented test cases include 14 not yet run (TC-031 to TC-044: installation, onboarding, configuration, error handling and recovery). TC-001 to TC-030 cover:
+## Scenario coverage
 
-- Repository structure and code understanding.
-- Cross-file dependency investigation and dependency overrides.
-- Dependency caching, execution order, exceptions, circular dependencies, and generator dependencies.
-- Synchronous and asynchronous dependency handling.
-- Request parameter and body validation.
-- Response validation and serialization.
-- OAuth2 security scopes.
-- Background tasks, middleware, CORS, and custom exception handlers.
-- APIRouter behavior.
-- OpenAPI generation, schemas, metadata, security, route filtering, and caching.
-- Cross-topic consistency of Code0 explanations.
+| Scenario | Test cases | Pass | Fail | Blocked |
+|---|---|---:|---:|---:|
+| Installation and onboarding | TC-031 to TC-036 | 0 | 0 | 6 |
+| Repository understanding | TC-001, TC-038 | 0 | 0 | 2 |
+| File and function investigation | TC-004, TC-010 | 1 | 1 | 0 |
+| Cross-file and module investigation | TC-002, TC-007, TC-021 | 2 | 1 | 0 |
+| Dependency and relationship investigation | TC-009, TC-039, TC-040 | 1 | 0 | 2 |
+| Repeated and follow-up questions | TC-003, TC-006, TC-030 | 2 | 0 | 1 |
+| Consistency and accuracy against source | TC-005, TC-018, TC-041, TC-044 | 0 | 2 | 2 |
+| Error handling and recovery | TC-033, TC-037, TC-042, TC-043 | 0 | 0 | 4 |
 
-## 4. Methodology
+## Defects
 
-1. Opened the FastAPI repository in Visual Studio Code with Code0 available.
-2. Asked focused questions about repository structure, functions, dependencies, and execution flows.
-3. Used follow-up prompts to clarify incomplete or uncertain explanations.
-4. Reviewed relevant source files and repository test files to check important claims.
-5. Recorded the observed response, status, remarks, and available evidence in the master test case document.
-6. Captured screenshots for selected interactions.
+| ID | Title | Severity |
+|---|---|---|
+| BUG-001 | Source links show raw workspace path and stray bracket | Medium |
+| BUG-002 | `__init__` is displayed as bold "init" | Low |
+| BUG-003 | Source reference points to the wrong line for the cache check | Medium |
 
-**Methodology boundary:** This was primarily source-code investigation and AI-response evaluation. Inspection of source code or test assertions is not equivalent to executing the corresponding tests. This report does not claim that all 30 scenarios or the complete FastAPI test suite were run at runtime.
+Details and screenshots: [Bug Reports](../Bug_Reports/Bug_Reports.md).
 
-## 5. Test status summary
+## Limitations
 
-| Status | Test cases | Count |
-|---|---|---:|
-| PASS | TC-007, TC-009–TC-030 | 23 |
-| PASS — Preliminary | TC-002, TC-003, TC-008 | 3 |
-| NEEDS INVESTIGATION | TC-001, TC-004, TC-005 | 3 |
-| NOT EVALUATED | TC-006 | 1 |
-| Not run | TC-031–TC-044 | 14 |
-| **Total** | | **44** |
+- Installation, onboarding and error handling of the extension were not executed, so this assessment does not show how Code0 behaves there.
+- Full Code0 responses were not kept.
 
-**Status meaning**
-- **PASS:** The recorded explanation was reviewed against relevant source code and/or repository test material, as described in the individual case.
-- **PASS — Preliminary:** The explanation was useful, but additional source-reference or behavior verification is still required.
-- **NEEDS INVESTIGATION:** The recorded observation needs further investigation before a conclusive result can be assigned.
-- **NOT EVALUATED:** The response required to assess the scenario was not available for review.
+## Conclusion
 
-The status mapping is also recorded in [Scenario Coverage Matrix](Scenario_Coverage_Matrix.md).
-
-## 6. Key observations
-
-### Positive observations
-
-- Code0 helped investigate relationships across multiple source files.
-- It explained complex dependency-resolution workflows.
-- Follow-up questions helped clarify technical explanations.
-- It supported investigation of middleware, validation, routing, and OpenAPI functionality.
-- It helped identify relevant implementation files for further review.
-
-### Observations requiring follow-up
-
-- TC-001: The initial repository overview appeared incomplete and included duplicated or inconsistent path references.
-- TC-004: Some function-level explanations required additional source-reference verification.
-- TC-005: The dependency-caching explanation required clarification regarding cache keys and `use_cache` behavior.
-
-These observations have not been established as reproducible defects and are not counted as confirmed bugs.
-
-## 7. Defect summary
-
-Two candidate display defects are visible in the captured evidence: BUG-001 (source links followed by raw path text) and BUG-002 (`__init__` shown as bold "init"). Both are pending reproduction. See [Bug Reports](../Bug_Reports/Bug_Reports.md).
-
-## 8. Evidence
-
-The repository contains nine selected PNG screenshots, supporting TC-002–TC-009. TC-001 and TC-010 have no matching screenshot. The evidence inventory and limitations are documented in [Evidence Index](Evidence_Index.md).
-
-Cases without a captured screenshot are not automatically invalid; however, the current repository does not provide screenshot evidence for every case. Individual test-case remarks must be read alongside the evidence inventory.
-
-## 9. Limitations and risks
-
-- The assessment focused on AI-assisted code investigation rather than exhaustive runtime testing.
-- Not every test case has an independently executed runtime scenario.
-- TC-006 remains not evaluated.
-- TC-001, TC-004, and TC-005 require further investigation.
-- TC-002, TC-003, and TC-008 have preliminary status.
-- Some source references and AI-generated explanations required manual verification.
-- A pytest collection attempt noted in TC-026 could not proceed because Starlette was not installed in that environment; this is not evidence of a Code0 defect.
-
-See [Risk Assessment](Risk_Assessment.md) for prioritized follow-up actions.
-
-## 10. Conclusion
-
-The assessment explored Code0's capabilities for understanding and investigating a complex open-source codebase. The recorded work indicates that Code0 was useful for repository exploration, cross-file analysis, dependency investigation, and technical explanations.
-
-Follow-up prompts and source-code verification were important for improving confidence in the responses. The results should be interpreted within the stated limitations: they represent a structured QA investigation, not 30 independently executed runtime tests.
+Code0 was useful for finding and explaining code across a large repository, and most checked claims were correct. Its source references were the weak point: links rendered badly and one pointed to the wrong line, so they should be verified before use.

@@ -1,60 +1,80 @@
 # Code0 Bug Reports
 
-## 1. Overview
+## 1. Defects
 
-This document records defects identified during the evaluation of the Code0 VS Code extension using the FastAPI GitHub repository.
-
-Defects are reported only when unexpected behavior is reproducible and supported by sufficient evidence.
-
-## 2. Defects
-
-### BUG-001: Source links show raw workspace path and stray bracket in chat replies
+### BUG-001: Source links show raw workspace path and stray bracket
 
 | Field | Details |
 |---|---|
-| Type | Defect (candidate until reproduced) |
+| Type | Defect |
+| Environment | Windows 11 (10.0.26300), VS Code 1.146.0, extension code0.code0-custom 0.1.0, FastAPI commit a19f8226 (9 December 2026) |
+| Severity | Medium |
+| Priority | P2 |
 | Description | File references render as a link followed by unformatted path text ending in ")". |
-| Environment | Windows 11 (10.0.26300), VS Code 1.146.0, extension code0.code0-custom 0.1.0 (to be confirmed), repository fastapi/fastapi |
-| Steps to Reproduce | 1. Open the FastAPI repository. 2. In Code0 chat, ask it to explain `solve_dependencies()` with source locations. 3. Inspect the file references. |
-| Expected Result | Each reference is one clean clickable link to the file and line. |
-| Actual Result | Text such as `/Code0_QA_Assessment/fastapi/fastapi/dependencies/utils.py:682)` follows the link. |
-| Severity / Priority | Medium / P2 (proposed) |
-| Reproduced |  of 3 attempts |
-| Evidence | ![BUG-001](../Screenshots/solve-dependencies-signature.png) |
+| Steps to reproduce | 1. Open FastAPI in VS Code. 2. Ask Code0 to explain solve_dependencies() with source locations. 3. Inspect the references. |
+| Expected result | One clean clickable link to each file and line. |
+| Actual result | Raw text such as /Code0_QA_Assessment/fastapi/fastapi/dependencies/utils.py:682) follows the link. |
+| Occurrences | Seen in 5 captured responses |
 
-### BUG-002: Dunder method name `__init__` displayed as bold "init"
+![BUG-001](../Screenshots/solve-dependencies-signature.png)
+
+![BUG-001](../Screenshots/graph-vs-resolution.png)
+
+![BUG-001](../Screenshots/cache-default-example.png)
+
+![BUG-001](../Screenshots/cache-use_cache-false.png)
+
+![BUG-001](../Screenshots/route-construction.png)
+
+### BUG-002: __init__ is displayed as bold "init"
 
 | Field | Details |
 |---|---|
-| Type | Defect (candidate until reproduced) |
+| Type | Defect |
+| Environment | Windows 11 (10.0.26300), VS Code 1.146.0, extension code0.code0-custom 0.1.0, FastAPI commit a19f8226 (9 December 2026) |
+| Severity | Low |
+| Priority | P3 |
 | Description | Underscores in a method name are treated as Markdown bold, so the name shown is wrong. |
-| Environment | Windows 11 (10.0.26300), VS Code 1.146.0, extension code0.code0-custom 0.1.0 (to be confirmed), repository fastapi/fastapi |
-| Steps to Reproduce | 1. Open the FastAPI repository. 2. Ask Code0 how an `APIRoute` is constructed. 3. Inspect the constructor references. |
-| Expected Result | The reference reads `APIRoute.__init__`. |
-| Actual Result | The reference reads `APIRoute.init`, with "init" in bold. |
-| Severity / Priority | Low / P3 (proposed) |
-| Reproduced |  of 3 attempts |
-| Evidence | ![BUG-002](../Screenshots/route-construction.png) |
+| Steps to reproduce | 1. Open FastAPI in VS Code. 2. Ask Code0 how an APIRoute is constructed. 3. Inspect the constructor references. |
+| Expected result | APIRoute.`__init__` |
+| Actual result | APIRoute.init, with "init" in bold. |
+| Occurrences | Seen twice in 1 captured response |
 
-## 3. Observations Requiring Further Investigation
+![BUG-002](../Screenshots/route-construction.png)
 
-| Observation ID | Related Test Case | Observation | Current Status |
-|---|---|---|---|
-| OBS-001 | TC-001 | Initial repository overview response appeared incomplete and contained duplicated or inconsistent path references. | Needs Investigation |
-| OBS-002 | TC-004 | Some function-level explanations required additional source-reference verification. | Needs Investigation |
-| OBS-003 | TC-005 | Dependency caching explanation required clarification regarding cache keys and `use_cache` behavior. | Reviewed during TC-030 audit |
+### BUG-003: Source reference points to the wrong line for the cache check
 
-## 4. Bug Classification
+| Field | Details |
+|---|---|
+| Type | Defect |
+| Environment | Windows 11 (10.0.26300), VS Code 1.146.0, extension code0.code0-custom 0.1.0, FastAPI commit a19f8226 (9 December 2026) |
+| Severity | Medium |
+| Priority | P2 |
+| Description | Code0 quotes the cache condition and cites utils.py:762, which is inside the recursive solve_dependencies() call. |
+| Steps to reproduce | 1. Check out FastAPI a19f8226. 2. Ask Code0 about two identical dependencies where the second uses use_cache=False. 3. Open the line cited for the cache check. |
+| Expected result | The reference opens line 775, where the quoted condition is. |
+| Actual result | The reference says line 762. Line 762 passes dependency_overrides_provider as an argument. |
+| Occurrences | Seen in 1 captured response; checked against source |
 
-The following criteria will be used if a defect is confirmed:
+![BUG-003](../Screenshots/cache-use_cache-false.png)
 
-- **Critical:** Prevents the extension from functioning or causes major data loss.
-- **High:** A major feature fails or produces consistently incorrect results.
-- **Medium:** A feature works inconsistently or produces misleading results with a workaround.
-- **Low:** Minor usability, formatting, or presentation issue.
+## 2. Unconfirmed Observations
 
-Priority will be assigned separately based on the impact and urgency of fixing the defect.
+| ID | Test case | Observation |
+|---|---|---|
+| OBS-001 | TC-001 | The first repository overview appeared incomplete with duplicated path references. No screenshot was kept. |
+| OBS-002 | TC-005 | An inconsistency was noted about the default computed scope. The full response was not kept. |
+| OBS-003 | TC-002 | Code0 asked permission before reading routing.py. This is expected access control, not a defect. |
+| OBS-004 | TC-018 | The recorded middleware answer omits ExceptionTelemetryMiddleware and AppBodyLimitMiddleware. No screenshot was kept. |
 
-## 5. Conclusion
+## 3. Usability Improvements
 
-Two display defects are visible in the captured evidence (BUG-001, BUG-002). Reproduction results are recorded in each report.
+- Show each source reference once, as a short clickable file and line.
+
+## 4. Feature Requests
+
+- Show which commit an answer's line numbers come from, so they can be checked later.
+
+## 5. Retesting and Regression
+
+No fixed build was available, so no defect has been retested.

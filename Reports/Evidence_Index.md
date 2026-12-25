@@ -1,46 +1,14 @@
 # Evidence Index
 
-## 1. Purpose
-
-This index maps the currently documented test cases to the screenshot evidence recorded in the repository. It is intended to make evidence gaps visible; it does not imply that missing evidence was captured elsewhere.
-
-## 2. Screenshot inventory
-
-The current assessment records nine screenshots:
-
-| Test case | Screenshot path | Evidence status |
-|---|---|---|
-| TC-001 | — | No matching screenshot |
-| TC-002 | `Screenshots/route-construction.png` | Screenshot recorded |
-| TC-003 | `Screenshots/graph-vs-resolution.png` | Screenshot recorded |
-| TC-004 | `Screenshots/solve-dependencies-signature.png` | Screenshot recorded |
-| TC-005 | `Screenshots/cache-default-example.png` | Screenshot recorded |
-| TC-006 | `Screenshots/cache-default-example.png`, `Screenshots/cache-use_cache-false.png` | Partial: reverse-order scenario missing |
-| TC-007 | `Screenshots/override-trace.png`, `Screenshots/override-steps.png` | Screenshot recorded |
-| TC-008 | `Screenshots/dependency-exception-handling.png` | Screenshot recorded |
-| TC-009 | `Screenshots/circular-dependency.png` | Screenshot recorded |
-| TC-010–TC-044 | — | No screenshot recorded |
-
-## 3. Evidence interpretation
-
-- A screenshot supports the record of an interaction; it does not independently prove every technical claim in the response.
-- Source-code review and inspection of test files should be described as review/inspection, not as test execution.
-- A missing screenshot does not prove that no investigation occurred. It means the repository currently has no screenshot evidence indexed for that case.
-- Do not add fabricated screenshots, timestamps, logs, or execution results to fill evidence gaps.
-
-## 4. Recommended evidence capture format
-
-When repeating or extending a test, record:
-
-| Field | What to capture |
+| Test case | Evidence |
 |---|---|
-| Test case ID | Existing ID from the master test-case document |
-| Date and environment | Actual date, VS Code version, extension version, OS |
-| Prompt | Exact question sent to Code0 |
-| Response | Full response or a concise, faithful excerpt |
-| Source verification | Repository path, symbol, and relevant line range checked |
-| Outcome | Expected vs. observed behavior |
-| Evidence | Screenshot or reproducible artifact filename |
-| Limitations | Any missing steps, permissions, setup issues, or uncertainty |
+| TC-002 | [route-construction.png](../Screenshots/route-construction.png) |
+| TC-003 | [graph-vs-resolution.png](../Screenshots/graph-vs-resolution.png) |
+| TC-004 | [solve-dependencies-signature.png](../Screenshots/solve-dependencies-signature.png) |
+| TC-005 | [cache-default-example.png](../Screenshots/cache-default-example.png) |
+| TC-006 | [cache-default-example.png](../Screenshots/cache-default-example.png), [cache-use_cache-false.png](../Screenshots/cache-use_cache-false.png) |
+| TC-007 | [override-trace.png](../Screenshots/override-trace.png), [override-steps.png](../Screenshots/override-steps.png) |
+| TC-008 | [dependency-exception-handling.png](../Screenshots/dependency-exception-handling.png) |
+| TC-009 | [circular-dependency.png](../Screenshots/circular-dependency.png) |
 
-Only complete these fields with information actually observed during the test.
+All other cases have no screenshot. Direct FastAPI results are in [verification_output.txt](../Verification/verification_output.txt).
