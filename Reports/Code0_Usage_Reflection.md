@@ -4,59 +4,79 @@
 
 Code0 was evaluated as an AI-powered coding assistant inside Visual Studio Code. The FastAPI GitHub repository was used as the reference project to investigate code structure, dependencies, request processing, middleware, and OpenAPI generation.
 
-## 2. How Code0 Was Used
+## 2. How Code0 was used
 
-Code0 was used to perform the following activities:
+1. **Repository understanding:** Asked Code0 to describe the repository structure and identify important implementation files.
+2. **Cross-file investigation:** Asked it to trace relationships between functions and components across multiple source files.
+3. **Dependency analysis:** Investigated dependency injection, overrides, execution order, caching, and exception handling.
+4. **Request and response processing:** Explored request validation, response serialization, background tasks, and middleware.
+5. **OpenAPI investigation:** Examined schema generation, security schemes, operation metadata, and route filtering.
+6. **Follow-up and consistency review:** Asked narrower follow-up questions when an explanation was incomplete or required clarification.
 
-1. **Repository Understanding:** Asked Code0 to explain the repository structure and identify important implementation files.
-2. **Cross-file Code Investigation:** Used Code0 to trace how functions and components interact across multiple source files.
-3. **Dependency Analysis:** Investigated dependency injection, dependency overrides, execution order, caching, and exception handling.
-4. **Request and Response Processing:** Explored request validation, response serialization, background tasks, and middleware.
-5. **OpenAPI Investigation:** Used Code0 to understand schema generation, security schemes, operation metadata, and route filtering.
+## 3. Examples from the assessment
 
-## 3. Examples of Code0 Usage
+### Example 1 — Dependency overrides
 
-### Example 1: Dependency Overrides
+Evidence: `Screenshots/override-trace.png`
 
-Code0 was asked to trace how FastAPI dependency overrides work. It explained how overrides are stored on the application, looked up during dependency solving, and executed through a replacement dependency graph.
+Code0 was asked to trace how FastAPI dependency overrides work. The recorded explanation covered override storage on the application, lookup during dependency solving, and execution through a replacement dependency graph.
 
-### Example 2: Dependency Execution Order
+**Verification approach:** Compare each described stage with the relevant FastAPI implementation and record the source locations checked. Source references should be verified rather than accepted solely from the assistant response.
 
-Code0 was used to investigate how parent and child dependencies are resolved and how dependency results are passed to their parent callables.
+### Example 2 — Dependency execution order
 
-### Example 3: Middleware Investigation
+Code0 was asked how parent and child dependencies are resolved and how dependency results are passed to parent callables.
+
+**Verification approach:** Follow the recursive resolution path and inspect where dependency values are collected and passed to the parent. This example is recorded as source-level investigation, not an independent runtime experiment.
+
+### Example 3 — Middleware investigation
 
 Code0 was asked to explain middleware execution order and the relationship between framework middleware and exception handling.
 
-### Example 4: Request Validation
+**Verification approach:** Compare the described stack and wrapping order with middleware construction and request/response flow in the relevant implementation.
 
-Code0 was used to trace how request parameters and request bodies are validated and how validation errors are handled.
+### Example 4 — Request validation
 
-### Example 5: OpenAPI Generation
+Code0 was used to trace request parameter and body validation and the handling of validation errors.
+
+**Verification approach:** Review parsing, validation, and exception-handling paths separately. A description of an error path is not proof that a live request was executed.
+
+### Example 5 — OpenAPI generation
 
 Code0 helped investigate how FastAPI generates OpenAPI operations, response schemas, security definitions, and route metadata.
 
-## 4. Strengths Observed
+**Verification approach:** Check schema-generation implementation and relevant test source. Inspecting a test file or assertion is not the same as running that test.
 
-- Helped navigate complex repository structures.
+## 4. Strengths observed
+
+- Helped navigate a large repository and identify relevant implementation areas.
 - Explained relationships between functions across multiple files.
-- Supported follow-up questions to clarify implementation details.
-- Helped identify relevant source files and implementation paths.
-- Made large codebases easier to investigate.
+- Supported iterative follow-up questions to narrow broad explanations.
+- Helped organize investigation into individual technical scenarios.
+- Provided a useful starting point for source-code verification.
 
-## 5. Limitations Observed
+## 5. Limitations and verification lessons
 
-- Some responses required additional clarification.
-- Source references and file paths needed manual verification.
-- Long repository explanations sometimes required narrower follow-up questions.
-- Explanations were not treated as automatically correct; important claims were checked against source code.
+- Some chat responses showed broken source links and a method name rendered incorrectly (BUG-001, BUG-002).
+- Some responses required additional clarification or narrower prompts.
+- File paths and source references needed manual verification.
+- Long repository explanations could be incomplete or difficult to review.
+- An explanation should not be treated as correct merely because it is detailed or confident.
+- Source inspection, reading test assertions, test collection, and executing tests are distinct activities and must be reported accurately.
+- Missing screenshots or responses should remain visible as evidence gaps rather than being filled with assumptions.
 
-## 6. Overall Reflection
+## 6. What could improve future use
 
-Code0 was useful for repository exploration and understanding complex code flows. Its ability to investigate multiple source files and answer follow-up questions helped structure the QA investigation.
+- Ask one focused question per scenario instead of requesting a very broad repository explanation.
+- Request exact file paths, symbol names, and relevant line ranges.
+- Ask Code0 to separate directly observed implementation facts from inferred behavior.
+- Verify important claims independently against source code.
+- Keep the original prompt and response alongside verification notes.
+- Repeat uncertain behavior before classifying it as a defect.
+- Capture evidence during the interaction rather than reconstructing it afterward.
 
-However, manual verification remained important. Code0 responses were reviewed against the repository source code wherever possible rather than being accepted without validation.
+## 7. Overall reflection
 
-## 7. Conclusion
+Code0 was useful as an investigation aid for repository exploration, cross-file analysis, dependency workflows, and technical explanations. Follow-up prompts helped clarify some responses, while source-code verification was necessary to assess their accuracy.
 
-The assessment demonstrated how Code0 can support code understanding, cross-file investigation, and technical analysis within Visual Studio Code. It also highlighted the importance of validating AI-generated explanations before relying on them.
+The assessment reinforced that AI-generated explanations are inputs to a QA process, not substitutes for evidence. Each scenario's status should reflect what was actually reviewed or executed and make remaining uncertainty explicit.
