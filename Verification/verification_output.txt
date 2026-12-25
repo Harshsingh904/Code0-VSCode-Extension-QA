@@ -1,0 +1,25 @@
+cache default: [1, 1]
+second no-cache: [1, 2]
+first no-cache: [1, 1]
+order+cleanup: (2, ['child', 'parent', 'setup', 'endpoint', 'cleanup'])
+invalid param: (422, ['query', 'q'])
+override: 11
+threads async,sync,loop: ['asyncio-portal', 'AnyIO worker thread', 'asyncio-portal']
+HTTPException: 418
+unexpected: 500
+cycle: RecursionError at route registration
+bad json: (422, 'json_invalid')
+response filter: {'n': 1}
+bad response: ResponseValidationError
+direct Response: raw
+background (status,ran): (200, [1])
+middleware stack: ['ServerErrorMiddleware', 'ExceptionTelemetryMiddleware', 'AppBodyLimitMiddleware', 'CORSMiddleware', 'BaseHTTPMiddleware', 'ExceptionMiddleware', 'AsyncExitStackMiddleware', 'APIRouter', 'method']
+preflight https://a.test: (200, 'https://a.test')
+preflight https://b.test: (400, None)
+custom handler: 409
+nested router: (['/out/in/z'], ['o', 'i'], 'z_out_in_z_get')
+schema cached: True
+after new route: ['/out/in/z', '/late']
+security: [{'OAuth2PasswordBearer': ['r']}, {'APIKeyHeader': []}]
+security without token: 401
+metadata: ('S', True, 1, False)
